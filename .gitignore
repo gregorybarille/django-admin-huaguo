@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.sqlite3
+dist/
+*.egg-info/
+CLAUDE.md
+.claude/

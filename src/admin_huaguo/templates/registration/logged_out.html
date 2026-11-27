@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static huaguo %}
+
+{# Same centred card as the login page, so signing out feels like the other half of signing in. #}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static "admin/css/login.css" %}" {% huaguo_nonce %}>{% endblock %}
+{% block bodyclass %}{{ block.super }} login logged-out{% endblock %}
+{% block usertools %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<h1 class="hg-logged-out-title">{% translate 'Logged out' %}</h1>
+<p class="hg-logged-out-text">{% translate "Thanks for spending some quality time with the web site today." %}</p>
+<div class="submit-row">
+  <a class="button default" href="{% url 'admin:index' %}">{% translate 'Log in again' %}</a>
+</div>
+{% endblock %}

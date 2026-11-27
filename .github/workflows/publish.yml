@@ -1,0 +1,30 @@
+name: Publish
+# Tag a release (git tag v0.1.0 && git push --tags) to publish. Uses PyPI trusted publishing:
+# add this repo and workflow as a trusted publisher on PyPI first, no API token needed.
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        django: ["Django>=5.2,<5.3", "Django>=6.0,<7"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.12 && uv pip install -e . "${{ matrix.django }}"
+      - name: Tag matches __version__
+        run: test "${GITHUB_REF_NAME#v}" = "$(uvx hatch version)"
+      - run: cd demo && ../.venv/bin/python manage.py test tests
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1

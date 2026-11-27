@@ -1,0 +1,872 @@
+/*
+  django-admin-huaguo: flat pastel theme for the stock Django admin.
+  Everything is driven by the variables below. Django's own variable names
+  are kept; the ones marked "huaguo" are additions.
+*/
+
+/* ---------- Tokens: light (Open Color, https://yeun.github.io/open-color/) ---------- */
+html:root,
+html:root[data-theme="light"] {
+    --radius: 6px;                       /* huaguo */
+    --control-height: 30px;              /* huaguo: inputs, selects, buttons */
+    --field-width: 380px;                /* huaguo: width of single-control form fields */
+    --bar-height: 48px;                  /* huaguo: top bar */
+    --primary: #91a7ff;
+    --secondary: #364fc7;
+    --accent: #ffc9c9;
+    --primary-fg: #212529;
+    --body-fg: #212529;
+    --body-bg: #ffffff;
+    --canvas: #f8f9fa;                   /* huaguo: page background behind cards */
+    --tint: #edf2ff;                     /* huaguo: highlighted panels */
+    --stripe: #f1f3f5;                   /* huaguo: even table rows */
+    --body-quiet-color: #495057;
+    --body-medium-color: #343a40;
+    --body-loud-color: #000000;
+    --header-color: #343a40;
+    --header-branding-color: #212529;
+    --header-bg: #91a7ff;
+    --header-link-color: #212529;
+    --breadcrumbs-fg: #495057;
+    --breadcrumbs-link-fg: #364fc7;
+    --breadcrumbs-bg: #edf2ff;
+    --link-fg: #364fc7;
+    --link-hover-color: #212529;
+    --link-selected-fg: #364fc7;
+    --hairline-color: #dee2e6;
+    --border-color: #7d858d;             /* 3:1 on the canvas */
+    --error-fg: #c92a2a;
+    --message-debug-bg: #f1f3f5;
+    --message-info-bg: #d0ebff;
+    --message-success-bg: #d3f9d8;
+    --message-warning-bg: #fff3bf;
+    --message-error-bg: #ffe3e3;
+    --darkened-bg: #f8f9fa;
+    --selected-bg: #dbe4ff;
+    --selected-row: #fff9db;
+    --button-fg: #364fc7;
+    --button-bg: #dbe4ff;
+    --button-hover-bg: #c9d5ff;
+    --default-button-fg: #ffffff;
+    --default-button-bg: #364fc7;
+    --default-button-hover-bg: #3b5bdb;
+    --close-button-bg: #e9ecef;
+    --close-button-hover-bg: #dee2e6;
+    --delete-button-fg: #212529;
+    --delete-button-bg: #ffc9c9;
+    --delete-button-hover-bg: #ffa8a8;
+    --object-tools-fg: #212529;
+    --object-tools-bg: #ffd8a8;
+    --object-tools-hover-bg: #ffc078;
+}
+
+/* ---------- Tokens: dark. Open Color for accents and text; surfaces are custom near-blacks. ---------- */
+/* Same two selectors Django uses, so its light/dark/auto toggle keeps working. Keep both blocks in sync. */
+@media (prefers-color-scheme: dark) {
+    html:root {
+        --primary: #2c3466;
+        --secondary: #91a7ff;
+        --accent: #ffc9c9;
+        --primary-fg: #edf2ff;
+        --body-fg: #e9ecef;
+        --body-bg: #1e2125;
+        --canvas: #141619;
+        --tint: #232a45;
+        --stripe: #25292e;
+        --body-quiet-color: #adb5bd;
+        --body-medium-color: #dee2e6;
+        --body-loud-color: #ffffff;
+        --header-color: #dbe4ff;
+        --header-branding-color: #edf2ff;
+        --header-bg: #2c3466;
+        --header-link-color: #edf2ff;
+        --breadcrumbs-fg: #adb5bd;
+        --breadcrumbs-link-fg: #91a7ff;
+        --breadcrumbs-bg: #212529;
+        --link-fg: #91a7ff;
+        --link-hover-color: #bac8ff;
+        --link-selected-fg: #91a7ff;
+        --hairline-color: #343a40;
+        --border-color: #868e96;
+        --error-fg: #ff8787;
+        --message-debug-bg: #2b2f33;
+        --message-info-bg: #1c3550;
+        --message-success-bg: #1e3b26;
+        --message-warning-bg: #3d3517;
+        --message-error-bg: #4a2222;
+        --darkened-bg: #212529;
+        --selected-bg: #343a40;
+        --selected-row: #3d3517;
+        --button-fg: #bac8ff;
+        --button-bg: #2c3466;
+        --button-hover-bg: #363f7a;
+        --default-button-fg: #212529;
+        --default-button-bg: #91a7ff;
+        --default-button-hover-bg: #bac8ff;
+        --close-button-bg: #343a40;
+        --close-button-hover-bg: #495057;
+        --delete-button-fg: #ffe3e3;
+        --delete-button-bg: #7a2a2a;
+        --delete-button-hover-bg: #8f3333;
+        --object-tools-fg: #ffe8cc;
+        --object-tools-bg: #4a3520;
+        --object-tools-hover-bg: #5c4228;
+    }
+}
+
+html:root[data-theme="dark"] {
+    --primary: #2c3466;
+    --secondary: #91a7ff;
+    --accent: #ffc9c9;
+    --primary-fg: #edf2ff;
+    --body-fg: #e9ecef;
+    --body-bg: #1e2125;
+    --canvas: #141619;
+    --tint: #232a45;
+    --stripe: #25292e;
+    --body-quiet-color: #adb5bd;
+    --body-medium-color: #dee2e6;
+    --body-loud-color: #ffffff;
+    --header-color: #dbe4ff;
+    --header-branding-color: #edf2ff;
+    --header-bg: #2c3466;
+    --header-link-color: #edf2ff;
+    --breadcrumbs-fg: #adb5bd;
+    --breadcrumbs-link-fg: #91a7ff;
+    --breadcrumbs-bg: #212529;
+    --link-fg: #91a7ff;
+    --link-hover-color: #bac8ff;
+    --link-selected-fg: #91a7ff;
+    --hairline-color: #343a40;
+    --border-color: #868e96;
+    --error-fg: #ff8787;
+    --message-debug-bg: #2b2f33;
+    --message-info-bg: #1c3550;
+    --message-success-bg: #1e3b26;
+    --message-warning-bg: #3d3517;
+    --message-error-bg: #4a2222;
+    --darkened-bg: #212529;
+    --selected-bg: #343a40;
+    --selected-row: #3d3517;
+    --button-fg: #bac8ff;
+    --button-bg: #2c3466;
+    --button-hover-bg: #363f7a;
+    --default-button-fg: #212529;
+    --default-button-bg: #91a7ff;
+    --default-button-hover-bg: #bac8ff;
+    --close-button-bg: #343a40;
+    --close-button-hover-bg: #495057;
+    --delete-button-fg: #ffe3e3;
+    --delete-button-bg: #7a2a2a;
+    --delete-button-hover-bg: #8f3333;
+    --object-tools-fg: #ffe8cc;
+    --object-tools-bg: #4a3520;
+    --object-tools-hover-bg: #5c4228;
+}
+
+/* ---------- Page transitions ---------- */
+@view-transition { navigation: auto; }
+
+/* ---------- Base ---------- */
+body { font-size: 0.875rem; line-height: 1.5; background: var(--canvas); }
+a:link, a:visited { text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Links inside running text keep an underline (WCAG 1.4.1). */
+p a:link, p a:visited, .help a, .description a { text-decoration: underline; text-underline-offset: 3px; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible,
+input[type="submit"]:focus-visible, input[type="button"]:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+}
+/* Text fields: the ring sits on the border instead of outside it. */
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: -1px;
+}
+
+h1 {  font-weight: 600; color: var(--body-loud-color); letter-spacing: -0.01em; margin: 0; }
+#content h2 { color: var(--body-loud-color); }
+
+/* ---------- App shell: sidebar | top row / content (only when the sidebar exists) ---------- */
+@media (min-width: 768px) {
+    #container:has(#nav-sidebar) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "side crumbs top"
+            "side main   main"
+            "side foot   foot";
+        min-height: 100vh;
+    }
+    /* Django's #main wraps sidebar + content; let its children join the grid. */
+    #container:has(#nav-sidebar) > #main { display: contents; }
+
+    #container:has(#nav-sidebar) > #header {
+        grid-area: top;  
+        color: var(--body-quiet-color);
+    }
+    #container:has(#nav-sidebar) > #header #branding { display: none; }
+    #container:has(#nav-sidebar) > nav { grid-area: crumbs;  min-width: 0; }
+
+    #main > #nav-sidebar {
+        grid-area: side; align-self: start;
+        position: sticky; top: 0; height: 100vh; max-height: none;
+        width: 248px; margin: 0; left: 0; visibility: visible;
+    }
+    #main:not(.shifted) > #nav-sidebar { display: none; }
+    /* The collapse handle is a small round button straddling the sidebar edge, so no gap opens next to the top bar. */
+    #main > #toggle-nav-sidebar {
+        grid-area: side; align-self: start; justify-self: end; position: sticky; top: 15px; z-index: 30;
+        width: 26px; height: 26px; margin: 0 -13px 0 0; flex: none; padding: 0; border-radius: 50%;
+        border: 1px solid var(--border-color); background: var(--body-bg); color: var(--body-quiet-color); font-size: 0.8125rem;
+    }
+    #main:not(.shifted) > #toggle-nav-sidebar { justify-self: start; margin: 0 0 0 8px; }
+    #main > #toggle-nav-sidebar:hover { background: var(--canvas); color: var(--body-loud-color); }
+    #main > .content { grid-area: main; max-width: none !important; min-width: 0; }
+    #container:has(#nav-sidebar) > #footer { grid-area: foot; }
+}
+
+/* ---------- Sidebar: app tree ---------- */
+#nav-sidebar {
+    box-sizing: border-box; 
+    display: flex; flex-direction: column; gap: 2px;
+    background: var(--body-bg); border: 0; border-right: 1px solid var(--hairline-color);
+}
+.hg-brand:link, .hg-brand:visited {
+    display: block; 
+     font-weight: 700; letter-spacing: -0.01em;
+    color: var(--body-loud-color); text-decoration: none;
+}
+#nav-filter {
+    margin: 0 0 12px;  border-radius: var(--radius);
+    border: 1px solid var(--border-color); background: var(--canvas); font-size: 0.8125rem;
+}
+.hg-app > summary {
+    display: flex; align-items: center; gap: 8px;  border-radius: 6px;
+    list-style: none; cursor: pointer; user-select: none;
+    color: var(--body-fg); font-size: 0.8125rem; font-weight: 600;
+}
+.hg-app > summary::-webkit-details-marker { display: none; }
+.hg-app > summary::before {
+    content: ""; flex: none; width: 5px; height: 5px; margin: 0 3px 0 2px;
+    border-right: 1.5px solid var(--body-quiet-color); border-bottom: 1.5px solid var(--body-quiet-color);
+    transform: rotate(-45deg); transition: transform 0.15s;
+}
+.hg-app[open] > summary::before { transform: rotate(45deg); }
+.hg-app > summary:hover { background: var(--canvas); }
+/* Children hang off a guide line under the caret. */
+#nav-sidebar .hg-app table {
+    width: calc(100% - 14px); margin: 2px 0 8px 14px;
+    border-left: 1px solid color-mix(in srgb, var(--border-color) 50%, transparent);
+}
+#nav-sidebar .hg-app tr, #nav-sidebar .hg-app th { background: transparent; border: 0; padding: 0; }
+#nav-sidebar .hg-app th a:link, #nav-sidebar .hg-app th a:visited {
+    display: block; margin: 1px 0; padding: 5px 10px 5px 14px; border-radius: 0 6px 6px 0;
+    color: var(--body-medium-color); font-weight: 500; text-decoration: none;
+}
+#nav-sidebar .hg-app th a:hover { background: var(--canvas); color: var(--body-loud-color); }
+#nav-sidebar .hg-app .current-model th a:link, #nav-sidebar .hg-app .current-model th a:visited {
+    margin-left: -1px; border-left: 2px solid var(--secondary); padding-left: 13px;
+    background: var(--selected-bg); color: var(--link-fg); font-weight: 600;
+}
+/* While the quick filter runs, hide apps with no visible model. */
+.hg-app:not(:has(tr:not([style*="none"]))) { display: none; }
+
+.toggle-nav-sidebar { cursor: pointer; }
+
+/* ---------- Top row: breadcrumbs and user menu ---------- */
+.breadcrumbs {
+    margin: 0; padding: 0 32px; background: transparent; border: 0;
+    font-size: 0.8125rem; color: var(--body-quiet-color);
+}
+.breadcrumbs a:link, .breadcrumbs a:visited { color: var(--body-quiet-color); }
+.breadcrumbs a:hover { color: var(--link-fg); }
+.breadcrumbs li a[aria-current="page"], .breadcrumbs li[aria-current="page"] { color: var(--body-fg); }
+
+#header { border: 0; }
+#site-name { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+#site-name a:link, #site-name a:visited { color: var(--header-branding-color); }
+#user-tools {
+    display: flex; align-items: center; gap: 14px; margin: 0;
+    font-size: 0.8125rem; text-transform: none; letter-spacing: 0;
+}
+#user-tools a:link, #user-tools a:visited, #logout-form button {
+    color: inherit; border: 0; text-decoration: none; font-size: 0.8125rem; text-transform: none; letter-spacing: 0;
+}
+#user-tools a:hover, #logout-form button:hover { color: var(--link-fg); text-decoration: none; }
+#container:not(:has(#nav-sidebar)) #user-tools a:link,
+#container:not(:has(#nav-sidebar)) #user-tools a:visited,
+#container:not(:has(#nav-sidebar)) #logout-form button { color: var(--header-link-color); }
+
+.hg-avatar {
+    display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary); color: var(--primary-fg); font-size: 0.75rem; font-weight: 700;
+}
+
+/* ---------- Content area ---------- */
+
+.titles-and-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px;  }
+.titles h2 { margin: 6px 0 0;  font-weight: 500; color: var(--body-quiet-color); }
+.hg-count {
+    display: inline-block; vertical-align: middle; margin-inline-start: 6px; padding: 1px 9px;
+    border-radius: 999px; background: var(--selected-bg); color: var(--body-medium-color);
+    font-size: 0.8125rem; font-weight: 600; letter-spacing: 0;
+}
+
+/* ---------- Buttons ---------- */
+.button, input[type="submit"], input[type="button"], .submit-row input, a.button,
+.hg-filter-button, #changelist .actions .button {
+    display: inline-flex; align-items: center; gap: 6px; height: auto;
+    padding: 8px 14px; border: 0; border-radius: var(--radius);
+    background: var(--button-bg); color: var(--button-fg);
+    font: inherit; font-size: 0.8125rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+    box-shadow: none; cursor: pointer; transition: background-color 0.12s; appearance: none;
+}
+.button:hover, input[type="submit"]:hover, input[type="button"]:hover, .hg-filter-button:hover { background: var(--button-hover-bg); }
+.button.default, input[type="submit"].default, .submit-row input.default {
+    background: var(--default-button-bg); color: var(--default-button-fg); text-transform: none; letter-spacing: 0;
+}
+.button.default:hover, input[type="submit"].default:hover, .submit-row input.default:hover { background: var(--default-button-hover-bg); }
+
+.object-tools { margin: 0; text-transform: none; letter-spacing: 0; }
+.object-tools a:link, .object-tools a:visited {
+    padding: 8px 14px; border-radius: var(--radius); background: var(--default-button-bg); color: var(--default-button-fg);
+    font-size: 0.8125rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+}
+.object-tools a:hover, .object-tools a:focus { background: var(--default-button-hover-bg); text-decoration: none; }
+/* Django's icons are white-on-transparent; use a text "+" so it follows the button colour. */
+.object-tools a.addlink, .object-tools a.viewsitelink { background-image: none; padding-inline-end: 14px; }
+.object-tools a.addlink::before { content: "+ "; }
+.object-tools a.historylink, .object-tools a.viewsitelink { background: var(--button-bg); color: var(--button-fg); }
+.object-tools a.historylink:hover, .object-tools a.viewsitelink:hover { background: var(--button-hover-bg); }
+
+.submit-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 0;
+     border: 1px solid var(--hairline-color); border-radius: var(--radius); 
+}
+.submit-row a.deletelink:link, .submit-row a.deletelink:visited {
+    margin-inline-start: auto; height: auto; padding: 8px 14px; line-height: inherit; border-radius: var(--radius);
+    background: var(--delete-button-bg); color: var(--delete-button-fg); font-weight: 600;
+}
+.submit-row a.deletelink:hover { background: var(--delete-button-hover-bg); text-decoration: none; }
+.delete-confirmation form input[type="submit"] { background: var(--delete-button-bg); color: var(--delete-button-fg); }
+.delete-confirmation form .cancel-link { border-radius: var(--radius); }
+
+/* ---------- Form controls ---------- */
+input[type="text"], input[type="password"], input[type="email"], input[type="url"],
+input[type="number"], input[type="tel"], input[type="search"], textarea, select, .vTextField {
+    box-sizing: border-box; padding: 7px 10px; height: auto;
+    border: 1px solid var(--border-color); border-radius: var(--radius);
+    background: var(--body-bg); color: var(--body-fg); font-size: 0.875rem;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--secondary); }
+
+/* ---------- Cards: fieldsets, dashboard modules, inlines ---------- */
+.module { border: 1px solid var(--hairline-color); border-radius: var(--radius);  overflow: hidden; }
+.module h2, .module caption, .inline-group h2 {
+     background: transparent; color: var(--body-loud-color);
+     font-weight: 600; text-transform: none; letter-spacing: 0;
+    border-bottom: 1px solid var(--hairline-color);
+}
+.module caption a.section:link, .module caption a.section:visited { color: var(--body-loud-color); }
+
+fieldset.module details > summary {  cursor: pointer; }
+fieldset.module details > summary h2 { display: inline; padding: 0; border: 0; }
+.form-row {  border-bottom: 1px solid var(--hairline-color); }
+fieldset.module > .form-row:last-child { border-bottom: 0; }
+.aligned label { font-weight: 600; color: var(--body-medium-color); }
+.help, p.help, form p.help, div.help { color: var(--body-quiet-color); font-size: 0.8125rem; }
+.description { padding: 10px 16px 0; color: var(--body-quiet-color); }
+ul.errorlist li, .errornote { border-radius: var(--radius); }
+
+.inline-group { margin-bottom: 20px; border: 1px solid var(--hairline-color); border-radius: var(--radius); overflow: hidden; }
+.inline-group .tabular fieldset.module { margin: 0; border: 0; border-radius: 0; }
+/* Django parks the row label (td.original p) in the row's top padding; keep that cell's own padding. */
+
+.inline-group .tabular tr td.original { padding: 0; }
+
+.selector-available-title, .selector-chosen-title { border-radius: var(--radius) var(--radius) 0 0; }
+
+.selector-chooseall, .selector-clearall { border-radius: var(--radius); padding: 5px 10px; }
+
+/* ---------- Dashboard ---------- */
+.dashboard .module table th, .dashboard .module table td {  border-bottom: 1px solid var(--hairline-color); }
+.dashboard .module table tr:last-child th, .dashboard .module table tr:last-child td { border-bottom: 0; }
+.dashboard #content-related { background: transparent; }
+
+.dashboard #content-related h2 { background: transparent; }
+
+/* ---------- Tables ---------- */
+tr:nth-child(odd), tr:nth-child(even) { background: var(--body-bg); }
+td, th {  border-bottom: 1px solid var(--hairline-color); }
+thead th, tfoot td {
+    background: var(--body-bg); border-bottom: 1px solid var(--border-color);
+    color: var(--body-quiet-color); font-size: 0.75rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+}
+
+/* ---------- Change list ---------- */
+#changelist.module { display: block; border: 0; border-radius: 0;  overflow: visible; }
+.change-list .filtered { min-height: 0; }
+.hg-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px;  }
+.hg-toolbar #toolbar { margin: 0; padding: 0; border: 0; background: transparent; }
+#toolbar form > div { display: flex; align-items: center;  }
+#toolbar form label img { display: block; width: 16px; height: 16px; opacity: 0.6; }
+#toolbar #searchbar { width: 320px; max-width: 60vw;  }
+#toolbar .quiet { color: var(--body-quiet-color); }
+.hg-filter-button {  border: 1px solid var(--border-color); color: var(--body-fg); }
+.hg-filter-button:hover { background: var(--darkened-bg); }
+.hg-filter-button.active { border-color: var(--secondary); color: var(--secondary); }
+.hg-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); }
+.hg-clear:link, .hg-clear:visited { font-size: 0.8125rem; color: var(--body-quiet-color); }
+
+#changelist .changelist-form-container:has(#changelist-filter) > div { max-width: 100%; }
+
+/* Filter panel: a popover anchored under the "Filter" button. */
+#hg-filter-panel {
+    margin: 0;   max-height: 70vh; overflow: auto;
+    border: 1px solid var(--hairline-color); border-radius: var(--radius);
+    background: var(--body-bg); color: var(--body-fg);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+.hg-filter-button { anchor-name: --hg-filter; }
+@supports (position-anchor: --hg-filter) {
+    #hg-filter-panel { position-anchor: --hg-filter; inset: auto; top: anchor(bottom); left: anchor(left); margin-top: 6px; position-try-fallbacks: flip-inline; }
+}
+#hg-filter-panel #changelist-filter { margin: 0;  border: 0; background: transparent; }
+#changelist-filter h2 { padding: 12px 16px 6px; border: 0; background: transparent; color: var(--body-loud-color); font-size: 0.9375rem; text-transform: none; letter-spacing: 0; }
+#changelist-filter #changelist-filter-extra-actions { padding: 0 16px 8px; border-bottom: 1px solid var(--hairline-color); }
+#changelist-filter #changelist-filter-extra-actions h3 { margin: 4px 0; font-size: 0.8125rem; font-weight: 500; }
+#changelist-filter details { padding: 8px 16px 0; }
+#changelist-filter details summary { font-weight: 600; color: var(--body-medium-color); }
+#changelist-filter ul { margin: 6px 0 4px; padding: 0; border: 0; }
+#changelist-filter li { margin: 0; padding: 0; list-style: none; }
+#changelist-filter a:link, #changelist-filter a:visited {
+    display: block; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; color: var(--body-fg); text-decoration: none;
+}
+#changelist-filter a:hover { background: var(--darkened-bg); }
+#changelist-filter li.selected { border: 0; margin: 0; padding: 0; }
+#changelist-filter li.selected a:link, #changelist-filter li.selected a:visited { background: var(--selected-bg); color: var(--link-fg); font-weight: 600; }
+
+#changelist .toplinks { margin: 0 0 12px; padding: 0; border: 0; font-size: 0.8125rem; color: var(--body-quiet-color); }
+#changelist .toplinks a { margin-inline-start: 8px; }
+
+#changelist .actions {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; 
+     border-radius: var(--radius);  color: var(--body-quiet-color); font-size: 0.8125rem;
+}
+#changelist .actions label { display: inline-flex; align-items: center; gap: 8px; }
+
+#changelist .actions .button { padding: 6px 12px; }
+
+#changelist-form .results { border: 1px solid var(--hairline-color); border-radius: var(--radius); }
+#changelist table { border-collapse: separate; border-spacing: 0; }
+#changelist table thead th { border-top: 0; }
+#changelist table tbody tr:last-child td, #changelist table tbody tr:last-child th { border-bottom: 0; }
+
+#changelist table tbody tr.selected td, #changelist table tbody tr.selected th { background: var(--selected-row); }
+#changelist table tbody th a:link, #changelist table tbody th a:visited { font-weight: 600; }
+
+#changelist .changelist-footer { padding: 12px 2px 0; border: 0; }
+#changelist .paginator, #changelist .changelist-footer .paginator {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0; padding: 0; border: 0;
+    background: transparent; color: var(--body-quiet-color); font-size: 0.8125rem;
+}
+.paginator ul { display: flex; gap: 4px; margin: 0; }
+.paginator a:link, .paginator a:visited, .paginator .this-page, .paginator a[aria-current="page"] {
+    display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px;
+    border-radius: var(--radius); background: transparent; color: var(--body-fg); box-sizing: border-box;
+}
+.paginator a:not(.showall, [aria-current="page"]):hover { background: var(--darkened-bg); text-decoration: none; }
+.paginator a[aria-current="page"], .paginator .this-page { background: var(--default-button-bg); color: var(--default-button-fg); }
+
+/* ---------- Messages ---------- */
+ul.messagelist { margin: 0; padding: 14px 32px 0; }
+ul.messagelist li {
+    margin: 0 0 8px;   
+    border-radius: var(--radius); font-size: 0.875rem; color: var(--body-fg);
+}
+
+/* ---------- Login and pages without the sidebar ---------- */
+#container:not(:has(#nav-sidebar)) > #header { padding: 14px 32px; border-bottom: 1px solid var(--hairline-color); }
+.login #container { border: 1px solid var(--hairline-color); border-radius: calc(var(--radius) * 1.5); overflow: hidden; }
+.login #header { padding: 18px 24px; justify-content: center; }
+.login #content { padding: 20px 24px 24px; }
+.login .form-row { padding: 6px 0; border: 0; }
+.login .submit-row { margin: 12px 0 0; padding: 0; border: 0; background: transparent; }
+.login .submit-row input { width: 100%; justify-content: center; background: var(--default-button-bg); color: var(--default-button-fg); }
+.login .submit-row input:hover { background: var(--default-button-hover-bg); }
+
+/* ---------- Rules that must beat Django selectors containing ids ---------- */
+/* Django underlines every link via a:not(#header a, ...); drop it where position and colour already mark links. */
+#container .breadcrumbs a:any-link, #content #changelist a:any-link, #nav-sidebar a:any-link { text-decoration: none; }
+#container .breadcrumbs a:any-link:hover, #content #changelist a:any-link:hover { text-decoration: underline; }
+
+#toolbar #searchbar {  font-size: 0.875rem; }
+#toolbar form input[type="submit"] {
+    appearance: none; box-shadow: none; padding: 7px 12px; border: 1px solid var(--border-color); 
+     color: var(--body-fg); font-size: 0.8125rem; font-weight: 600;
+}
+#toolbar form input[type="submit"]:hover { background: var(--darkened-bg); }
+
+#nav-sidebar .module caption { border: 0; line-height: 1.4; }
+#changelist table tbody td, #changelist table tbody th { vertical-align: middle; }
+
+fieldset .fieldset-heading, fieldset .inline-heading, :not(.inline-related) .collapse summary {
+    margin: 0;  border: 0; border-bottom: 1px solid var(--hairline-color);
+    background: transparent; color: var(--body-loud-color);  font-weight: 600;
+}
+
+/* Django draws the icon's backing square in the header colour; make it invisible on any background. */
+.theme-toggle svg.theme-icon-when-auto, .theme-toggle svg.theme-icon-when-dark, .theme-toggle svg.theme-icon-when-light {
+    fill: var(--header-link-color); color: transparent;
+}
+#container:has(#nav-sidebar) .theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Cards on the canvas ---------- */
+#changelist-form .results, #changelist .actions, .module, .inline-group, .submit-row,
+.hg-filter-button, #toolbar form input[type="submit"] { background: var(--body-bg); }
+#changelist .actions { border: 1px solid var(--hairline-color); }
+.submit-row { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.module, #changelist-form .results { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+#changelist.module { box-shadow: none; background: transparent; }
+thead th, #changelist table thead th { background: var(--darkened-bg); color: var(--body-medium-color); }
+thead th.sorted { background: var(--selected-bg); }
+.dashboard .module table th, .dashboard .module table td { background: var(--body-bg); }
+.login #container { background: var(--body-bg); box-shadow: 0 8px 24px rgb(0 0 0 / 0.06); }
+
+/* ---------- Select boxes: flat, centred text, custom chevron ---------- */
+select:not([multiple], [size]), .actions select, #changelist .actions select {
+    appearance: none; box-sizing: border-box;  padding: 0 32px 0 10px; line-height: normal;
+    border: 1px solid var(--border-color); border-radius: var(--radius); color: var(--body-fg); font-size: 0.875rem;
+    background: var(--body-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23868e96' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 11px;
+    vertical-align: middle;
+}
+.actions select:focus { border-color: var(--secondary); }
+#changelist .actions .button {  box-sizing: border-box; }
+
+/* ---------- Search: icon, field and button joined in one outlined box ---------- */
+#toolbar form > div { gap: 0; }
+#toolbar form label {
+    display: flex; align-items: center; box-sizing: border-box;  padding: 0 0 0 10px;
+    border: 1px solid var(--border-color); border-right: 0; border-radius: var(--radius) 0 0 var(--radius);
+    background: var(--body-bg);
+}
+#toolbar #searchbar {
+    box-sizing: border-box;  padding: 0 10px 0 8px;
+    border: 1px solid var(--border-color); border-left: 0; border-right: 0; border-radius: 0;
+}
+#toolbar #searchbar:focus-visible { outline: none; }
+#toolbar form input[type="submit"] {
+    box-sizing: border-box;  border-radius: 0 var(--radius) var(--radius) 0; background: var(--darkened-bg);
+}
+#toolbar form > div:has(#searchbar:focus-visible) > :is(label, #searchbar, input[type="submit"]) {
+    border-color: var(--secondary); box-shadow: 0 1px 0 var(--secondary) inset, 0 -1px 0 var(--secondary) inset;
+}
+#toolbar form > div > .quiet { margin-inline-start: 12px; }
+.hg-filter-button { box-sizing: border-box;  }
+
+/* ---------- Striped list table ---------- */
+#changelist table tbody td, #changelist table tbody th { border-bottom: 0; }
+#changelist table tbody tr:nth-child(even) td, #changelist table tbody tr:nth-child(even) th { background: var(--stripe); }
+#changelist table tbody tr:hover td, #changelist table tbody tr:hover th { background: var(--tint); }
+#changelist table tbody tr:has(.action-select:checked) td,
+#changelist table tbody tr:has(.action-select:checked) th { background: var(--selected-row); }
+
+/* ---------- Home page: recent actions panel stands apart ---------- */
+.dashboard #content-related .module {
+    background: var(--tint); border-color: color-mix(in srgb, var(--secondary) 25%, transparent); box-shadow: none;
+}
+.dashboard #content-related .module h2,
+.dashboard #content-related .module h3 { background: transparent; border-color: color-mix(in srgb, var(--secondary) 20%, transparent); }
+
+/* ---------- Strong headers match the primary button ---------- */
+.login #header { background: var(--default-button-bg); color: var(--default-button-fg); }
+.login #header #site-name a:link, .login #header #site-name a:visited { color: var(--default-button-fg); }
+.login .theme-toggle svg.theme-icon-when-auto, .login .theme-toggle svg.theme-icon-when-dark,
+.login .theme-toggle svg.theme-icon-when-light { fill: var(--default-button-fg); }
+.selector-chosen-title { background: var(--default-button-bg); border-color: var(--default-button-bg); }
+.selector-chosen-title, .selector-chosen-title label, .selector-chosen-title .helptext { color: var(--default-button-fg); }
+
+/* ---------- Collapsible fieldsets ---------- */
+#content fieldset.module .description { margin: 0; padding: 12px 16px 14px; }
+fieldset.module details > summary { display: flex; align-items: center; gap: 10px; list-style: none; }
+fieldset.module details > summary::-webkit-details-marker { display: none; }
+fieldset.module details > summary::before {
+    content: ""; flex: none; width: 6px; height: 6px; margin: 0 2px;
+    border-right: 1.5px solid var(--body-quiet-color); border-bottom: 1.5px solid var(--body-quiet-color);
+    transform: rotate(-45deg); transition: transform 0.15s;
+}
+fieldset.module details[open] > summary::before { transform: rotate(45deg); }
+
+/* ---------- Logged-out page (login card, no form) ---------- */
+.hg-logged-out-title { font-size: 1.25rem; margin: 4px 0 8px; }
+.hg-logged-out-text { margin: 0 0 4px; color: var(--body-quiet-color); }
+.logged-out .submit-row a.button:any-link { flex: 1; justify-content: center; text-decoration: none !important; }
+.logged-out .submit-row a.button.default:link, .logged-out .submit-row a.button.default:visited { color: var(--default-button-fg); }
+
+/* ---------- Top bar: breadcrumbs on the left, user menu on the right ---------- */
+#container:has(#nav-sidebar) > #header,
+#container:has(#nav-sidebar) > nav {
+    box-sizing: border-box;  background: var(--body-bg); border-bottom: 1px solid var(--hairline-color);
+}
+#container:has(#nav-sidebar) > nav { display: flex; align-items: center; align-self: stretch; }
+#container:has(#nav-sidebar) > #header { padding: 0 24px 0 16px; align-items: center; }
+/* Pages without breadcrumbs (home): the bar still spans the whole content width. */
+#container:has(#nav-sidebar):not(:has(> nav)) > #header { grid-column: 2 / -1; grid-row: 1; justify-content: flex-end; }
+@media (min-width: 768px) { #content {  } }
+
+.hg-user {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px;
+    border: 0; border-radius: 999px; background: transparent; color: var(--body-fg);
+    font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; anchor-name: --hg-user;
+}
+.hg-user:hover { background: var(--canvas); }
+.hg-caret {
+    width: 5px; height: 5px; margin: 0 4px 2px 0; transform: rotate(45deg);
+    border-right: 1.5px solid var(--body-quiet-color); border-bottom: 1.5px solid var(--body-quiet-color);
+}
+#hg-user-menu {
+    position: fixed;  margin: 0; padding: 6px; min-width: 200px;
+    border: 1px solid var(--hairline-color); border-radius: var(--radius);
+    background: var(--body-bg); color: var(--body-fg); box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+@supports (position-anchor: --hg-user) {
+    #hg-user-menu { position-anchor: --hg-user; inset: auto; top: anchor(bottom); right: anchor(right); margin-top: 6px; }
+}
+#hg-user-menu:popover-open { display: flex; flex-direction: column; }
+#hg-user-menu a:link, #hg-user-menu a:visited, #hg-user-menu #logout-form button {
+    display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
+    color: var(--body-fg); font: inherit; font-size: 0.875rem; text-align: start; text-decoration: none;
+}
+#hg-user-menu a:hover, #hg-user-menu #logout-form button:hover { background: var(--canvas); color: var(--body-loud-color); text-decoration: none; }
+#hg-user-menu #logout-form { display: block; margin: 4px 0 0; padding-top: 4px; border-top: 1px solid var(--hairline-color); }
+#hg-user-menu #logout-form button { background: none; border: 0; cursor: pointer; }
+
+/* ---------- Home page: content and recent actions side by side, panel on the far right ---------- */
+@media (min-width: 1100px) {
+    .dashboard #content {  display: grid; grid-template-columns: minmax(0, 880px) 320px; justify-content: space-between; column-gap: 48px; align-items: start; }
+    .dashboard #content .titles-and-tools { grid-column: 1 / -1; }
+    .dashboard #content > br.clear { display: none; }
+
+}
+.dashboard #content { width: auto; margin-right: 0; } /* Django fixes this at 600px */
+
+/* ---------- Pagination hover ---------- */
+.paginator a:not([aria-current="page"], .showall):hover,
+.paginator a:not([aria-current="page"], .showall):focus { background: var(--selected-bg); color: var(--link-fg); }
+
+/* ---------- Tabular inlines: keep fields aligned when a row shows an error message ---------- */
+.inline-group .tabular tr:has(.errorlist) > td { vertical-align: bottom; }
+.inline-group .tabular td .errorlist { margin: 0 0 6px; padding: 0; }
+.inline-group .tabular td .errorlist li { padding: 0; background: none; border: 0; font-size: 0.8125rem; color: var(--error-fg); }
+
+/* ---------- Tabular inlines: row label and column widths ---------- */
+.inline-group .tabular td.original p {
+    height: auto; padding: 8px 12px 0; font-size: 0.8125rem; font-weight: 600; color: var(--body-quiet-color);
+}
+/* Fields shrink to their column instead of pushing the table wider than its card (which hid the Delete column). */
+.inline-group .tabular td input:not([type="checkbox"], [type="radio"], [type="file"]),
+.inline-group .tabular td select, .inline-group .tabular td textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.inline-group .tabular td { font-size: 0.875rem; }
+.inline-group .tabular td.delete, .inline-group .tabular td.field-in_stock { text-align: center; }
+
+/* ---------- Login page background follows the canvas in both modes ---------- */
+.login { background: var(--canvas); }
+
+/* Django's responsive CSS (<=1024px) sets the search box to width 0 / flex-grow, which collapses it inside the shrink-wrapped toolbar. */
+#toolbar form #searchbar { flex: 0 1 320px; width: 320px; margin: 0;  }
+
+/* ---------- Delete confirmation pages: lead text, summary chips, object list in a card, aligned buttons ---------- */
+:is(.delete-confirmation, .delete-selected-confirmation) #content { max-width: 860px; }
+:is(.delete-confirmation, .delete-selected-confirmation) #content-main > p,
+:is(.delete-confirmation, .delete-selected-confirmation) #content > p { margin: 0 0 20px; color: var(--body-medium-color, var(--body-fg)); }
+:is(.delete-confirmation, .delete-selected-confirmation) #content h2 {
+    margin: 22px 0 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--body-quiet-color);
+}
+:is(.delete-confirmation, .delete-selected-confirmation) #content ul {
+    list-style: none; margin: 0; padding: 0;
+}
+/* summary: one row of chips */
+:is(.delete-confirmation, .delete-selected-confirmation) #content h2:first-of-type + ul { display: flex; flex-wrap: wrap; gap: 8px; }
+:is(.delete-confirmation, .delete-selected-confirmation) #content h2:first-of-type + ul > li {
+    padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--button-fg); font-size: 0.875rem; font-weight: 600;
+}
+/* objects: scrollable card, nested levels indented with a guide line */
+:is(.delete-confirmation, .delete-selected-confirmation) #content ul#deleted-objects,
+:is(.delete-confirmation, .delete-selected-confirmation) #content h2:last-of-type ~ ul,
+:is(.delete-confirmation, .delete-selected-confirmation) #content h2:last-of-type ~ ol {
+    padding: 12px 16px; border: 1px solid var(--hairline-color); border-radius: var(--radius); background: var(--body-bg);
+    max-height: 420px; overflow: auto; font-size: 0.875rem; line-height: 1.9;
+}
+:is(.delete-confirmation, .delete-selected-confirmation) #content ul ul { margin-left: 6px; padding-left: 16px; border-left: 1px solid var(--hairline-color); }
+/* buttons: same height, same radius, side by side */
+:is(.delete-confirmation, .delete-selected-confirmation) #content form > div { display: flex; align-items: center; gap: 10px; margin-top: 24px; }
+:is(.delete-confirmation, .delete-selected-confirmation) #content form :is(input[type="submit"], .cancel-link) {
+    box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; height: 38px; margin: 0; padding: 0 18px;
+    border: 0; border-radius: var(--radius); font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer;
+}
+:is(.delete-confirmation, .delete-selected-confirmation) #content li { list-style: none; }
+
+/* ---------- Narrow screens: no sidebar (same as stock Django); the dashboard and breadcrumbs carry navigation ---------- */
+@media (max-width: 767px) {
+    #nav-sidebar, #toggle-nav-sidebar { display: none; }
+    #header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 16px; text-align: left; }
+    #header #branding h1 { font-size: 1.0625rem; margin: 0; }
+    #user-tools { margin: 0; padding: 0; display: flex; align-items: center; }
+    .content, #content, #content h1, #content .object-tools, .content-title { text-align: left; }
+    #content :is(h1, .content-title, .object-tools, .hg-title) { justify-content: flex-start; align-self: flex-start; }
+    .breadcrumbs { padding: 10px 16px; }
+    #content select { width: 100%; }
+
+    /* Fields shrink to the card instead of spilling out of it. */
+    #content :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="file"]), select, textarea),
+    #content .vLargeTextField, #content .vTextField { max-width: 100%; box-sizing: border-box; }
+    .form-row { overflow-x: hidden; }
+    .related-widget-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .results { overflow-x: auto; }
+}
+
+/* ---------- Size fixes found in the all-sizes pass ---------- */
+/* Below 1100px the recent-actions panel stacks under the apps instead of hanging off the right edge. */
+.dashboard #content-related { float: none; width: auto; margin: 24px 0 0; }
+@media (min-width: 1100px) { .dashboard #content-related { margin: 0; } }
+/* The dashboard pair keeps a sane width on huge screens; other pages cap line length too. */
+.dashboard #content { max-width: 1320px; }
+@media (min-width: 1800px) { #main > .content { max-width: 1680px !important; } }
+
+@media (max-width: 767px) {
+    .titles-and-tools { align-items: flex-start; }
+    .titles-and-tools > * { align-self: flex-start; }
+    .related-widget-wrapper { min-width: 0; max-width: 100%; }
+    .related-widget-wrapper > select { flex: 1 1 0; min-width: 0; width: auto; }
+    /* Tabular inlines keep readable columns and scroll sideways inside their card. */
+    .inline-related.tabular div.wrapper, .inline-group .tabular { overflow-x: auto; }
+    .inline-related.tabular fieldset.module table { min-width: 720px; }
+}
+@media (max-width: 767px) {
+    .hg-toolbar #toolbar, #changelist-search, #changelist-search > div { width: 100%; min-width: 0; box-sizing: border-box; }
+    #toolbar form #searchbar { flex: 1 1 0; width: auto; min-width: 0; }
+}
+
+@media (max-width: 767px) {
+    .login input[type="submit"], .login .submit-row input { text-transform: none; }
+    .help, .form-row .help { overflow-wrap: anywhere; }
+}
+/* Django's responsive CSS gives field wrappers a viewport-based width that overflows the card. */
+@media (max-width: 767px) {
+    .aligned .form-row > div, .aligned .form-row .flex-container { width: auto; max-width: 100%; min-width: 0; box-sizing: border-box; }
+}
+.logged-out a.button, .logged-out a.button:any-link { text-decoration: none; }
+.logged-out .submit-row { border: 0; background: none; box-shadow: none; padding: 8px 0 0; }
+.logged-out .submit-row a.button.default:link, .logged-out .submit-row a.button.default:visited, .logged-out .submit-row a.button.default:hover {
+    display: flex; width: 100%; box-sizing: border-box; justify-content: center; text-decoration: none !important; }
+
+/* ---------- Django 5.2 differences: div.breadcrumbs, no .titles-and-tools wrapper ---------- */
+#container .breadcrumbs { background: transparent; border: 0; }
+.dashboard #content > h1 { grid-column: 1 / -1; }
+@media (max-width: 767px) { #changelist .actions { max-width: 100%; box-sizing: border-box; flex-wrap: wrap; } }
+
+/* ============================================================================
+   Density: compact by default. --control-height and --bar-height are tokens;
+   the spacing below is the one place to loosen it.
+   ============================================================================ */
+h1 { font-size: 1.25rem; }
+#container:has(#nav-sidebar) > #header, #container:has(#nav-sidebar) > nav { height: var(--bar-height); }
+#hg-user-menu { inset: var(--bar-height) 16px auto auto; }
+#nav-sidebar { padding: 12px 10px 16px; }
+.hg-brand:link, .hg-brand:visited { padding: 0 8px 10px; font-size: 1rem; }
+#nav-filter { margin-bottom: 8px; padding: 4px 8px; }
+.hg-app > summary { padding: 4px 8px; }
+#nav-sidebar .hg-app th a { padding-top: 3px; padding-bottom: 3px; }
+#content { padding: 12px 24px 24px; }
+@media (min-width: 768px) { #content { padding-top: 14px; } }
+.titles-and-tools { margin-bottom: 12px; }
+.titles h2 { margin-top: 2px; font-size: 0.8125rem; }
+fieldset.module { margin-bottom: 12px; }
+.module h2, .module caption, .inline-group h2, fieldset .fieldset-heading, fieldset .inline-heading,
+:not(.inline-related) .collapse summary, fieldset.module details > summary { padding: 8px 14px; font-size: 0.875rem; }
+.form-row { padding: 8px 14px; }
+td, th { padding: 6px 10px; }
+.dashboard .module table th, .dashboard .module table td { padding: 6px 14px; }
+thead th .text span, thead th .text a { padding: 6px 10px; }
+input[type="text"], input[type="password"], input[type="email"], input[type="url"],
+input[type="number"], input[type="tel"], input[type="search"], .vTextField { padding: 0 10px; height: var(--control-height); }
+textarea { padding: 6px 10px; }
+select:not([multiple], [size]), .actions select, #changelist .actions select, #changelist .actions .button,
+#toolbar #searchbar, #toolbar form input[type="submit"], #toolbar form label, .hg-filter-button, #toolbar form #searchbar { height: var(--control-height); }
+.button, input[type="submit"], input[type="button"], .submit-row a.deletelink:link, .object-tools a:link { padding-top: 5px; padding-bottom: 5px; }
+.submit-row { padding: 8px 12px; }
+#changelist .actions { padding: 4px 10px; margin-bottom: 8px; }
+.hg-toolbar { margin-bottom: 8px; }
+#changelist .toplinks { margin-bottom: 8px; }
+#changelist .paginator a, #changelist .paginator .this-page { min-width: 26px; height: 26px; }
+#changelist .changelist-footer { padding-top: 8px; }
+.inline-group .tabular tr.has_original td:not(.original) { padding-top: 26px; }
+.dashboard #content-related .module { padding-bottom: 2px; }
+ul.messagelist { padding-top: 10px; padding-bottom: 0; }
+ul.messagelist li { padding-top: 7px; padding-bottom: 7px; background-position-y: 8px; }
+
+/* Labels sit on the top border of single-control fields, so each field needs one line instead of two.
+   Only for rows made of one label plus one text input, select, textarea or related-object widget;
+   checkboxes, radios, date/time pairs, filter_horizontal and read-only fields keep the stacked layout. */
+.form-row > div:has(> label ~ :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea, .related-widget-wrapper)) {
+    position: relative; padding: 0; margin: 0;
+}
+.form-row:has(> div > label ~ :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea, .related-widget-wrapper)) {
+    padding-top: 14px;
+}
+.form-row > div > label:has(~ :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea, .related-widget-wrapper)) {
+    position: absolute; top: -7px; left: 8px; z-index: 1; float: none; display: block; width: max-content; min-width: 0; max-width: calc(100% - 16px); margin: 0; padding: 0 4px;
+    background: var(--body-bg); color: var(--body-quiet-color); font-size: 0.6875rem; font-weight: 600; line-height: 1.2;
+}
+.form-row > div:has(> label ~ :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea, .related-widget-wrapper)) { display: flex; flex-direction: column; align-items: flex-start; }
+.form-row > div > .errorlist { order: 2; margin: 4px 0 0; }
+.form-row > div > .help { order: 3; margin: 4px 0 0; }
+
+/* ---------- Filter panel: title and quick actions on one line, options as chips ---------- */
+#hg-filter-panel { width: 320px; padding: 4px 0; }
+#hg-filter-panel #changelist-filter { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 14px 8px; }
+#hg-filter-panel #changelist-filter > * { grid-column: 1 / -1; }
+#hg-filter-panel #changelist-filter h2 { grid-column: 1; grid-row: 1; padding: 10px 0 6px; font-size: 0.9375rem; }
+#hg-filter-panel #changelist-filter-extra-actions { grid-column: 2; grid-row: 1; display: flex; gap: 14px; padding: 0; border: 0; margin: 0; }
+#hg-filter-panel #changelist-filter-extra-actions h3 { margin: 0; padding: 0; font-size: 0.75rem; font-weight: 500; }
+#hg-filter-panel #changelist-filter-extra-actions a:link, #hg-filter-panel #changelist-filter-extra-actions a:visited {
+    display: inline; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--link-fg); font-size: 0.75rem; font-weight: 500;
+}
+#hg-filter-panel #changelist-filter-extra-actions a:hover { background: none; text-decoration: underline; }
+#hg-filter-panel #changelist-filter details { padding: 8px 0 0; border: 0; }
+#hg-filter-panel #changelist-filter details > summary { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 0; cursor: pointer; list-style: none; }
+#hg-filter-panel #changelist-filter details > summary::before { display: none; }
+#hg-filter-panel #changelist-filter details > summary h3 { margin: 0; padding: 0; font-size: 0.75rem; font-weight: 600; color: var(--body-quiet-color); }
+#hg-filter-panel #changelist-filter ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; padding: 0; }
+#hg-filter-panel #changelist-filter li { margin: 0; padding: 0; border: 0; }
+#hg-filter-panel #changelist-filter li a:link, #hg-filter-panel #changelist-filter li a:visited {
+    display: block; margin: 0; padding: 2px 10px; border: 1px solid var(--hairline-color); border-radius: 999px;
+    font-size: 0.8125rem; line-height: 1.5; color: var(--body-fg); background: var(--body-bg);
+}
+#hg-filter-panel #changelist-filter li a:hover { border-color: var(--secondary); background: var(--tint); }
+#hg-filter-panel #changelist-filter li.selected a:link, #hg-filter-panel #changelist-filter li.selected a:visited {
+    background: var(--default-button-bg); border-color: var(--default-button-bg); color: var(--default-button-fg); font-weight: 600;
+}
+
+/* One column, always: every single-control field has the same width; the related-object icons sit right after it. */
+@media (min-width: 768px) {
+    .form-row > div:has(> label ~ :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea, .related-widget-wrapper)) > :is(input, select, textarea) { width: var(--field-width); max-width: 100%; box-sizing: border-box; }
+    #content .form-row > div > :is(textarea, .vLargeTextField) { width: var(--field-width); max-width: 100%; }
+    .related-widget-wrapper { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; max-width: 100%; }
+    .related-widget-wrapper > select { flex: none; width: var(--field-width); max-width: 100%; min-width: 0; }
+}
+
+/* One column always: fields that Django groups on one line (fields = [("a", "b")]) are stacked instead. */
+.form-row:has(> .fieldBox + .fieldBox) { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.form-row > .fieldBox { float: none; width: auto; margin: 0; }
+
+/* Search button: text centred in the joined box (the generic button padding pushed it down). */
+#toolbar form input[type="submit"] { padding-top: 0; padding-bottom: 0; line-height: 1; }
+
+/* Date and time inputs share one width. */
+.vDateField, .vTimeField { width: 9.5rem; box-sizing: border-box; }

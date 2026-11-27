@@ -1,0 +1,27 @@
+{% load i18n %}
+<button class="sticky toggle-nav-sidebar" id="toggle-nav-sidebar" aria-label="{% translate 'Toggle navigation' %}"></button>
+<nav class="sticky" id="nav-sidebar" aria-label="{% translate 'Sidebar' %}">
+  <a class="hg-brand" href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a>
+  <input type="search" id="nav-filter"
+         placeholder="{% translate 'Search…' %}"
+         aria-label="{% translate 'Filter navigation items' %}">
+  {% for app in available_apps %}
+    <details class="hg-app app-{{ app.app_label }}{% if app.app_url in request.path|urlencode %} current-app{% endif %}" open>
+      <summary>{{ app.name }}</summary>
+      {# Django's nav_sidebar.js filters on "th[scope=row] a" and hides the parent <tr>, so rows stay a table. #}
+      <table role="presentation">
+        {% for model in app.models %}
+          <tr class="model-{{ model.object_name|lower }}{% if model.admin_url in request.path|urlencode %} current-model{% endif %}">
+            <th scope="row">
+              {% if model.admin_url %}
+                <a href="{{ model.admin_url }}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>{{ model.name }}</a>
+              {% else %}{{ model.name }}{% endif %}
+            </th>
+          </tr>
+        {% endfor %}
+      </table>
+    </details>
+  {% empty %}
+    <p>{% translate 'You don’t have permission to view or edit anything.' %}</p>
+  {% endfor %}
+</nav>
